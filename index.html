@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise 🎂</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: white;
+    text-align: center;
+    transition: background 0.8s ease;
+    overflow-x: hidden;
+}
+
+/* Layout */
+.container {
+    padding-top: 60px;
+}
+
+/* Buttons */
+button {
+    background: #ff4d6d;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    font-size: 18px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 25px 0;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* Text */
+.message {
+    font-size: 22px;
+    color: white;
+    margin: 20px 0;
+}
+
+/* Video */
+.video-wrapper {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+video {
+    width: 320px;
+    height: 568px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Hearts */
+.heart {
+    position: fixed;
+    animation: float 4.5s linear infinite;
+    pointer-events: none;
+    font-size: 22px;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* ========================= */
+/* Gallery */
+/* ========================= */
+
+.gallery {
+    width: 100%;
+    margin-top: 30px;
+}
+
+.strip-wrapper {
+    width: 100%;
+    overflow: hidden;
+    margin: 18px 0;
+}
+
+.strip {
+    display: flex;
+    gap: 12px;
+    padding: 0 12px;
+    width: max-content;
+}
+
+/* ✅ 9:16 ratio applied */
+.strip img {
+
+    width: calc((100vw - 60px) / 5);
+
+    aspect-ratio: 9 / 16;
+    height: auto;
+
+    object-fit: cover;
+
+    border-radius: 14px;
+    background: white;
+    padding: 6px;
+
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+}
+
+.moveRight { animation: moveRight 18s linear infinite; }
+.moveLeft { animation: moveLeft 18s linear infinite; }
+
+@keyframes moveRight {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+}
+
+@keyframes moveLeft {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 14px;
+    opacity: 0.9;
+    top: -20px;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+    <button onclick="firstClick()">Click Me 🎁</button>
+</div>
+
+<script>
+
+let heartsStarted = false;
+
+
+/* CLICK 1 */
+
+function firstClick() {
+
+    document.body.style.background = "#FF6BB2";
+
+    confettiBurst();
+
+    document.getElementById("main").innerHTML = `
+
+        <div class="message">
+
+            Happy Birthday Meri Kuchu Puchu Pagali 💖 <br><br>
+            <p>My Guardian Angel teko hazaro, lakho ya unginat baar jitni bhi baar THANK YOU bolu utna kam hai 😭🫶🏻 tu jo kuch bhi karti hai mere liye, mera dhyan rakhna, meri galti pe meko datna, meri problem ko apni problem bana lena aur meko sambhalna ye sab kisine nahi kiya hai mere liye. Tune toh meko tab heal kiya hai jab me mere ekdam lowest pe tha 12th boards ke time apni roj baate chalu huyi tab meko accounts padhaya tune, tab koi support karne ke liye koi nahi tha tab tune support kiya meko 😭🧿 board ka har paper hone ke baad tere msg ka wait karta tha me tera paper kaisa gya janne ke liye. Tab se leke roj jo apni baate chalu aaj tak chal hi rhi hai aur chalti hi rhegi bas bhagwan se yehi dua hai 🫶🏻🙏🏻
+You don't now this but me jab bhi mandir jata hu chahe meri life me kuch bhi chal rha ho lekin pray karte time yehi pray karta hu ki apn dono humesha sath aur aaise hi masti karte rhe. Tu jab se meri life me aayi tab se aaisa ek din nahi gya hoga ki mene tere se baat ki hai aur mera mood acha nahi hua ho, chahe kitna hi kharab din gya ho mera call pe teri aawaz sunke aur tere msg padhke mera mood ekdam acha hojata hai 💞🥹itni pyari kaise hai tu 😭🤌🏻🫶🏻 tune kya dekh liya is ladke jo tu iska itna khayal rakhti hai 😭💗
+Jab se tu meri life me hai meko tere aane ke pehle ki meri life meko yaad nahi hai kaise thi 🥹🙈 bas itna pata hai ki jaise abhi hai vaise toh bikul bhi nahi thi 😭🧿tere se baat na ho toh kahi bhi maan nahi lagta hai 😭 maan karta roj tere se milu tere sath bakchodi karu lekin saali kismat hi kharab hai kya kare, jaldi hi roj mila karenge pune me apn roj kuch na kuch bakchodi karte rhenge 😭💗 tune ek baar kaha tha ki teko fomo ho rha hai kya, meko fomo tab hota hai jab tu kahi bahar jaati hai ghumne dosto ke sath aur me nahi aa pata hu, tu ghumke enjoy karti hai toh me bhi khush hota hu ki tu ghum rhi hai enjoy kar rhi hai bas meko fomo hota hai asli fomo toh tab hua tha jab tune traditional day pe saree peheni thi aur me waha pe nahi tha teko dekhne ke liye tere sath photo click karne ke liye 😭💗🧿
+Idk me tere liye kitne msgs likhne wala hu aur jitne bhi msgs likhu utne kam hai tere liye, ek pagal se ladka jiske andar emotions nahi the jo bas dosto sath bakchodi karta tha aur akele ghar pe pada rheta tha tune uske andar emotions laa diye usko sikhaya ki ITS OKAY TO CRY 😭 💗 usko itna expressive bana diya ki jisne kiske liye kbhi bade bade msgs nahi likhe usne tere liye diye the aur raat me bhej diye 🥹🫶🏻 tu khud shock hogyi thi wo dekhke 😋😘 LOVE YOU SO SO SOOOO MUCH MERI PAGALI 😭💗🥹💞🧿
+Aage chalke pata nahi apna kya status hoga, chahe kuch bhi ho lekin me ab tere bina nahi ji sakta hu, tu chalegi toh pata nahi Mera kya hoga (kahi nahi jane wale hai tu ik 🙇🏻) bas baat itni hai ki teri narazgi chalegi tera gussa hona chalega tera ruth jana chalega lekin tu chali jaye ye nahi chalega 😭💓🧿 aur meko ab tak yaad hai ki tune kuch decision liya hai about dating me aur wo teko puchna baaki hai jab me pune se shift ho jaunga tak puchunga sahi time dekhke 😋🫶🏻
+Ik abhi iske baad tu emotional hone wali hai bohot lekin me bhi kya karu bina aaise msgs likhe rha nahi jata😭💗 I'm Obsessed with You 😭😋🤌🏻💓
+Thank you for everything you do for me and tolerating this pagala ladka (tang toh me karte hi rahunga 😋) Once HAPPY BIRTHDAY MERI PAGALI MERI CHATORI FOODIE PARTNER MERI GOSSIP PARTNER 🥹💗🧿 - Tera Gandu 🤣😭💗</p>
+        
+
+        </div>
+
+        <button onclick="secondClick()">Click Again 😊</button>
+
+    `;
+
+    if (!heartsStarted) {
+
+        startHearts();
+
+        heartsStarted = true;
+
+    }
+
+}
+
+
+/* CLICK 2 */
+
+function secondClick() {
+
+    confettiBurst();
+
+    document.getElementById("main").innerHTML = `
+
+        <div class="message">A Special Memory For You 💕</div>
+
+        <div class="video-wrapper">
+
+            <video controls>
+
+                <source src="lv_0_20260312012726 (1) (1).mp4" type="video/mp4">
+
+            </video>
+
+        </div>
+
+        <button onclick="thirdClick()">Final Surprise 📸</button>
+
+    `;
+
+}
+
+
+/* CLICK 3 */
+
+function thirdClick() {
+
+    confettiBurst();
+
+    document.getElementById("main").innerHTML = `
+
+        <div class="message">
+
+            Memories Together 💖 <br>
+
+            We need more Photos together😭
+
+        </div>
+
+        <div class="gallery">
+
+            <div class="strip-wrapper">
+
+                <div class="strip moveRight">
+
+                    <img src="img27.jpeg">
+
+                    <img src="img20.jpeg">
+
+                    <img src="img2.jpeg">
+
+                    <img src="img10.jpeg">
+
+                    <img src="img23.jpeg">
+
+
+                    <img src="img27.jpeg">
+
+                    <img src="img20.jpeg">
+
+                    <img src="img2.jpeg">
+
+                    <img src="img10.jpeg">
+
+                    <img src="img23.jpeg">
+
+                </div>
+
+            </div>
+
+
+            <div class="strip-wrapper">
+
+                <div class="strip moveLeft">
+
+                    <img src="img12.jpeg">
+
+                    <img src="img11.jpeg">
+
+                    <img src="img8.jpeg">
+
+                    <img src="img22.jpeg">
+
+                    <img src="img4.jpeg">
+
+
+                    <img src="img12.jpeg">
+
+                    <img src="img11.jpeg">
+
+                    <img src="img8.jpeg">
+
+                    <img src="img22.jpeg">
+
+                    <img src="img4.jpeg">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* Hearts */
+
+function startHearts() {
+
+    setInterval(() => {
+
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+
+        heart.innerHTML = "💗";
+
+        heart.style.left = Math.random() * 100 + "vw";
+
+        heart.style.fontSize = (Math.random() * 18 + 18) + "px";
+
+        heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 4500);
+
+    }, 90);
+
+}
+
+
+/* Confetti */
+
+function confettiBurst() {
+
+    for (let i = 0; i < 80; i++) {
+
+        const confetti = document.createElement("div");
+
+        confetti.className = "confetti";
+
+        confetti.style.left = Math.random() * 100 + "vw";
+
+        confetti.style.background = `hsl(${Math.random() * 360}, 100%, 60%)`;
+
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 3000);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
